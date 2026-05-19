@@ -1,0 +1,172 @@
+.jc-SettingsWidget {
+  overflow: auto;
+}
+
+.jc-Settings {
+  padding: 24px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: var(--jp-ui-font-family);
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color0);
+}
+
+.jc-Settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jc-Settings-sectionTitle {
+  font-size: var(--jp-ui-font-size1);
+  font-weight: 600;
+  color: var(--jp-ui-font-color0);
+  border-bottom: 1px solid var(--jp-border-color2);
+  padding-bottom: 6px;
+}
+
+.jc-Settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jc-Settings-label {
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  color: var(--jp-ui-font-color1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.jc-Settings-input,
+.jc-Settings-select {
+  height: 28px;
+  padding: 0 8px;
+  background: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color0);
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 2px;
+  font-size: var(--jp-ui-font-size1);
+  font-family: var(--jp-ui-font-family);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.jc-Settings-input:focus,
+.jc-Settings-select:focus {
+  outline: none;
+  border-color: var(--jp-brand-color1);
+}
+
+.jc-Settings-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.jc-Settings-saveBtn {
+  height: 28px;
+  padding: 0 16px;
+  background: var(--jp-brand-color1);
+  color: white;
+  border: none;
+  border-radius: 2px;
+  font-size: var(--jp-ui-font-size1);
+  font-family: var(--jp-ui-font-family);
+  cursor: pointer;
+}
+
+.jc-Settings-saveBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.jc-Settings-saveBtn:not(:disabled):hover {
+  background: var(--jp-brand-color0);
+}
+
+.jc-Settings-status {
+  font-size: var(--jp-ui-font-size1);
+}
+
+.jc-Settings-status--ok {
+  color: var(--jp-success-color0);
+}
+
+.jc-Settings-status--err {
+  color: var(--jp-error-color0);
+}
+
+.jc-Settings-toggleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.jc-Settings-checkbox {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: var(--jp-brand-color1);
+  flex-shrink: 0;
+}
+
+.jc-Settings-toggleLabel {
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color0);
+}
+
+.jc-Settings-collapsibleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--jp-border-color2);
+  padding: 0 0 6px 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--jp-ui-font-family);
+}
+
+.jc-Settings-collapsibleHeader:hover .jc-Settings-collapsibleTitle {
+  color: var(--jp-brand-color1);
+}
+
+.jc-Settings-collapsibleTitle {
+  font-size: var(--jp-ui-font-size1);
+  font-weight: 600;
+  color: var(--jp-ui-font-color0);
+}
+
+.jc-Settings-chevron {
+  font-size: 9px;
+  color: var(--jp-ui-font-color2);
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+
+.jc-Settings-chevron--open {
+  transform: rotate(90deg);
+}
+
+.jc-Settings-collapsibleBody {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 4px;
+}
+
+.jc-Settings-hint {
+  font-size: var(--jp-ui-font-size0);
+  color: var(--jp-ui-font-color2);
+  margin: 2px 0 0 0;
+  line-height: 1.4;
+}

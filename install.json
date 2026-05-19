@@ -1,0 +1,5 @@
+{
+  "packageManager": "python",
+  "packageName": "jupyterlab-cellsense",
+  "uninstallInstructions": "Use pip to uninstall jupyterlab-cellsense"
+}
