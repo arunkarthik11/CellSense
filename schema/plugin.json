@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "CellSense",
+  "description": "Ghost-text FIM code completion settings",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "title": "Provider",
+      "description": "Which backend provider to use for completions.",
+      "type": "string",
+      "oneOf": [
+        { "const": "ollama", "title": "Ollama" },
+        { "const": "openai_compatible", "title": "OpenAI Compatible" }
+      ],
+      "default": "ollama"
+    },
+    "completion": {
+      "title": "Completion",
+      "type": "object",
+      "properties": {
+        "debounce_ms": {
+          "title": "Debounce delay (ms)",
+          "description": "Milliseconds of idle time before a completion request is sent.",
+          "type": "integer",
+          "default": 500,
+          "minimum": 0
+        },
+        "max_context_tokens": {
+          "title": "Max context tokens",
+          "description": "Token budget for notebook cell-walking. Cells are walked outward until this budget is exhausted.",
+          "type": "integer",
+          "default": 1500,
+          "minimum": 256
+        },
+        "max_tokens": {
+          "title": "Max output tokens",
+          "description": "Upper bound on the number of tokens the model can generate per completion.",
+          "type": "integer",
+          "default": 256,
+          "minimum": 32
+        },
+        "one_line_completions": {
+          "title": "One line completions",
+          "description": "Restrict completions to a single line by adding newline stop tokens.",
+          "type": "boolean",
+          "default": false
+        },
+        "stream_timeout_ms": {
+          "title": "Streaming timeout (ms)",
+          "description": "Wall-clock deadline for a streaming completion. When it fires, whatever has streamed so far is shown and the upstream model server connection is closed.",
+          "type": "integer",
+          "default": 1500,
+          "minimum": 100
+        },
+        "keep_alive_minutes": {
+          "title": "Ollama keep-alive (min)",
+          "description": "How long Ollama keeps the model in GPU memory after a request. Set to 0 to unload immediately and free the GPU.",
+          "type": "integer",
+          "default": 30,
+          "minimum": 0
+        }
+      },
+      "default": {
+        "debounce_ms": 500,
+        "max_context_tokens": 1500,
+        "max_tokens": 256,
+        "one_line_completions": false,
+        "stream_timeout_ms": 1500,
+        "keep_alive_minutes": 30
+      }
+    },
+    "retrieval": {
+      "title": "Retrieval",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "title": "Enable retrieval",
+          "description": "Use BM25 retrieval to include relevant workspace code in completions.",
+          "type": "boolean",
+          "default": true
+        },
+        "top_k": {
+          "title": "Top-K chunks",
+          "description": "Number of relevant code chunks retrieved from the workspace index.",
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 20
+        },
+        "token_budget": {
+          "title": "Retrieved context token budget",
+          "description": "Maximum tokens allocated for retrieved workspace context.",
+          "type": "integer",
+          "default": 2000,
+          "minimum": 256
+        }
+      },
+      "default": {
+        "enabled": true,
+        "top_k": 3,
+        "token_budget": 2000
+      }
+    },
+    "ollama": {
+      "title": "Ollama Settings",
+      "type": "object",
+      "properties": {
+        "base_url": {
+          "title": "Base URL",
+          "description": "Ollama server address.",
+          "type": "string",
+          "default": "http://localhost:11434"
+        },
+        "model_family": {
+          "title": "Model Family",
+          "description": "FIM prompt format used by the model. Pick the family closest to your installed model.",
+          "type": "string",
+          "oneOf": [
+            { "const": "cellsense", "title": "Cellsense" },
+            { "const": "deepseek-coder", "title": "DeepSeek Coder" },
+            { "const": "codestral", "title": "Codestral" },
+            { "const": "codellama", "title": "CodeLlama" },
+            { "const": "starcoder2", "title": "StarCoder2" },
+            { "const": "qwen2.5-coder", "title": "Qwen2.5-Coder" },
+            { "const": "other", "title": "Other (generic FIM)" }
+          ],
+          "default": "cellsense"
+        },
+        "model": {
+          "title": "Model",
+          "description": "Full Ollama model tag, e.g. 'cellsense-fim-7b' or 'qwen2.5-coder:7b'.",
+          "type": "string",
+          "default": "cellsense-fim-7b"
+        }
+      },
+      "default": {
+        "base_url": "http://localhost:11434",
+        "model_family": "cellsense",
+        "model": "cellsense-fim-7b"
+      }
+    },
+    "openai_compatible": {
+      "title": "OpenAI Compatible Settings",
+      "description": "Works with OpenAI, Azure OpenAI, vLLM, LM Studio, and other OpenAI-compatible APIs.",
+      "type": "object",
+      "properties": {
+        "base_url": {
+          "title": "Base URL",
+          "description": "API base URL, e.g. 'https://api.openai.com/v1' or 'http://localhost:1234/v1'.",
+          "type": "string",
+          "default": "https://api.openai.com/v1"
+        },
+        "api_key": {
+          "title": "API Key",
+          "description": "API key for the provider. Leave empty for local servers that don't require one.",
+          "type": "string",
+          "default": ""
+        },
+        "model": {
+          "title": "Model",
+          "description": "Model identifier, e.g. 'cellsense-fim-7b' or 'deepseek-coder-v2'.",
+          "type": "string",
+          "default": "cellsense-fim-7b"
+        }
+      },
+      "default": {
+        "base_url": "https://api.openai.com/v1",
+        "api_key": "",
+        "model": "cellsense-fim-7b"
+      }
+    }
+  },
+  "jupyter.lab.shortcuts": [
+    {
+      "command": "inline-completer:accept",
+      "selector": ".jp-mod-inline-completer-active",
+      "keys": ["Tab"]
+    },
+    {
+      "command": "inline-completer:accept",
+      "selector": ".jp-Notebook.jp-mod-editMode .jp-mod-completer-enabled",
+      "keys": ["Tab"]
+    }
+  ]
+}
